@@ -1,0 +1,28 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://dpg-d69lcgmr433s73d4pa20-a.oregon-postgres.render.com:5432/school_inventory_m4md
+    username: school_user
+    password: 6CX6B7GGkVx7W0iEpo59j237aFBHLBjB
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET} 
+            scope:
+              - email
+              - profile
+  
+  devtools:
+    restart:
+      enabled: true
